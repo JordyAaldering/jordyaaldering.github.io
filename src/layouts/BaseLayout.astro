@@ -1,13 +1,10 @@
 ---
 import Nav from '../components/Nav.astro';
-import LanguagePicker from '../components/LanguagePicker.astro';
-import { getLangFromUrl } from '../i18n/utils';
 import '../styles/global.css';
 import '../styles/prose.css';
 
-const { title } = Astro.props;
+const { title, lang = 'en' } = Astro.props;
 
-const lang = getLangFromUrl(Astro.url);
 const currentYear = new Date().getFullYear();
 ---
 
@@ -30,9 +27,8 @@ const currentYear = new Date().getFullYear();
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <a class="site-footer-meta" href={`/${lang}/contact`}>Contact</a>
+        <a class="site-footer-meta" href="/contact/">Contact</a>
         <p class="site-footer-meta">&copy; {currentYear}</p>
-        <LanguagePicker />
       </div>
     </footer>
   </body>

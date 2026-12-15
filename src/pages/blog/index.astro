@@ -1,9 +1,8 @@
 ---
 import { getCollection } from "astro:content";
-import { useTranslatedPath } from "../../../i18n/utils";
-import BaseLayout from "../../../layouts/BaseLayout.astro";
-import Timeline from "../../../components/Timeline.astro";
-import TimelineItem from "../../../components/TimelineItem.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Timeline from "../../components/Timeline.astro";
+import TimelineItem from "../../components/TimelineItem.astro";
 
 const formatDate = (dateString: string) => {
   const d = new Date(dateString);
@@ -14,21 +13,11 @@ const formatDate = (dateString: string) => {
   }).format(d);
 };
 
-export function getStaticPaths() {
-  return [{ params: { lang: "en" } }, { params: { lang: "nl" } }];
-}
-
-const { lang } = Astro.params;
-const translatePath = useTranslatedPath(lang);
-
 const getEntryPath = (entry: { slug?: string; id: string }) =>
   (entry.slug ?? entry.id).replace(/\.(md|mdx)$/i, "");
 
 const posts = (
-  await getCollection("blog", (entry) => {
-    const [entryLang] = getEntryPath(entry).split("/");
-    return entryLang === lang && entry.data.pubDate;
-  })
+  await getCollection("blog", (entry) => entry.data.pubDate !== undefined)
 ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
@@ -38,7 +27,7 @@ const posts = (
   <Timeline>
     {posts.map((post: any) => (
       <TimelineItem date={post.data.pubDate}>
-        <a href={`${translatePath("/blog")}/${getEntryPath(post).split("/").slice(1).join("/")}`}>
+        <a href={`/blog/${getEntryPath(post)}/`}>
           {post.data.title}
         </a>
         {post.data.description && <p class="description">{post.data.description}</p>}

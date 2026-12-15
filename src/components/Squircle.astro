@@ -5,13 +5,9 @@ const {
   style = '',
 } = Astro.props;
 
-import { getLangFromUrl } from '../i18n/utils';
-
-const lang = getLangFromUrl(Astro.url);
-
 const isDate = date !== undefined;
 
-const dateFormatter = new Intl.DateTimeFormat(lang, {
+const dateFormatter = new Intl.DateTimeFormat('en', {
   day: '2-digit',
   month: 'short',
   year: 'numeric'

@@ -11,6 +11,7 @@ const blog = defineCollection({
     title: z.string(),
     authors: z.string(),
     pubDate: z.coerce.date().optional(),
+    lang: z.string().default('en'),
   }),
 });
 
