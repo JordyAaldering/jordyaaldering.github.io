@@ -1,0 +1,71 @@
+---
+title: Building a Voxel Game with Rust and Bevy
+authors: Jordy Aaldering
+pubDate: 2026-12-15
+dur: 10 minute
+---
+
+I've been working on a tutorial series about building a voxel game using [Rust](https://www.rust-lang.org/) and [Bevy](https://bevy.org/).What started as an attempt to build a simple voxel world has gradually grown into a much larger project, exploring everything from mesh generation and procedural terrain to game physics, serialization, and custom editors.
+
+The project is available on [GitHub](https://github.com/JordyAaldering/bevy-voxel-game-tutorial), with the tutorial itself organized into individual chapters.
+
+## More than just following a tutorial
+
+There are already plenty of tutorials about building voxel games.
+So why write another one?
+I don't want this to be just a recipe to follow.
+It's relatively easy to copy someone else's code and end up with something that works, but that doesn't necessarily mean you understand how it works or why certain decisions were made.
+There's a difference between showing someone how to do something and teaching them how to do it.
+
+That's why I try to explain the ideas behind the code, discuss the design decisions involved, and leave room for experimentation.
+Rather than providing complete implementations to copy, the chapters describe what needs to be done and give enough guidance to work through the problem yourself.
+This takes a little more effort, but I think it's a much better way to learn.
+
+The goal isn't just to end up with a working voxel game.
+It's to understand the underlying concepts well enough to build something of your own.
+
+## What we'll build
+
+We start with a very simple scene: a camera, some lighting, and a single voxel.
+From there, we gradually work towards a world that can be explored, modified, and procedurally generated.
+A central part of the project is understanding how voxels are represented and rendered.
+Instead of creating a separate mesh for every block, we generate meshes for entire chunks of the world.
+This introduces several interesting problems, such as determining which faces are visible, organizing voxel data efficiently, and updating meshes when the world changes.
+
+Once we have a world to look at, we add a player character with basic physics and interaction.
+You'll be able to move around, break blocks, and place new ones.
+We then move on to procedural terrain generation, using noise functions to create a more interesting landscape.
+
+As the project grows, so does the complexity of the systems involved.
+We introduce asynchronous chunk generation, serialization, and more advanced ways of organizing voxel types.
+We also explore structures such as trees, more elaborate terrain generation, and shader programming.
+
+The project isn't limited to the usual block-based approach, either.
+Later chapters explore alternative terrain representations using techniques such as Marching Cubes, alongside features like inventory management and tools for creating structures.
+
+## Learning along the way
+
+Although the main focus is voxel game development, there are plenty of opportunities to explore other topics.
+For example, we'll look at how simplex noise works rather than simply importing a library and hoping for the best.
+We'll investigate performance bottlenecks, experiment with different ways of generating chunks, and explore how to organize increasingly complex Bevy applications.
+
+Some of these topics could be handled by existing libraries.
+And if your only goal is to create a voxel world, using something like [bevy_voxel_world](https://crates.io/crates/bevy_voxel_world) is probably a better starting point.
+However, there's a lot to learn from implementing these systems yourself.
+
+I also don't intend to turn this into a comprehensive voxel-engine implementation.
+It's an opportunity to explore interesting problems as they arise, even when they take us a little beyond the original goal.
+
+## Getting started
+
+The tutorial is written for Rust and Bevy.
+Some familiarity with Rust is recommended, and understanding Bevy's Entity Component System (ECS) will make things considerably easier.
+If you're new to Bevy, I recommend starting with its [introduction](https://bevy.org/learn/).
+
+You can find the complete tutorial, including all chapters and source code, here:
+
+**[Building a Voxel Game with Rust and Bevy](https://github.com/JordyAaldering/bevy-voxel-game-tutorial)**
+
+The project is still evolving, and Bevy itself changes quite frequently.
+Consequently, some solutions might not be optimal or might need updating as the engine develops.
+Suggestions and improvements are always welcome through GitHub issues.
